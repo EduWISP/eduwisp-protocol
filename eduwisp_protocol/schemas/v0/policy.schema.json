@@ -150,7 +150,7 @@
         "requests": {
           "type": "array",
           "maxItems": 200,
-          "description": "Stato delle richieste di app dello studente a cui il tablet è affidato (ADR-0021), le più recenti per ogni app.",
+          "description": "Stato delle richieste di app dello studente a cui il tablet è affidato (ADR-0021), le più recenti per ogni app; con l'esito per l'app dello studente (ADR-0023).",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -169,6 +169,29 @@
                   "approved",
                   "rejected"
                 ]
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 100,
+                "description": "Nome dell'app indicato nella richiesta."
+              },
+              "requested_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "decided_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Quando il docente ha deciso (ADR-0023)."
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 1000,
+                "description": "Motivazione della decisione del docente, visibile allo studente (ADR-0023)."
+              },
+              "family_support": {
+                "type": "boolean",
+                "description": "true se almeno un familiare ha dato parere favorevole; mai il testo dei pareri (ADR-0023)."
               }
             }
           }

@@ -106,3 +106,14 @@ def test_impostazioni_vpn_e_dns():
             "settings": {"vpn_config_disabled": True, "private_dns_config_disabled": True},
         },
     )
+
+
+def test_esito_delle_richieste_per_lo_studente():
+    """ADR-0023: esito con motivazione e parere della famiglia sì/no, mai il testo dei pareri."""
+    policy = json.loads((EXAMPLES / "policy-apps.json").read_text(encoding="utf-8"))
+    richiesta = policy["apps"]["requests"][1]
+    assert richiesta["reason"] and richiesta["family_support"] is False
+    validate("policy", policy)
+    richiesta["family_opinions"] = ["testo del genitore"]
+    with pytest.raises(ProtocolError):
+        validate("policy", policy)

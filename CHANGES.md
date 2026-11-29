@@ -9,3 +9,4 @@
 - Campo facoltativo `apps` nella policy: elenco di app consentite con scadenza degli sblocchi temporanei (ADR-0019). / *Optional `apps` allowlist in the policy (ADR-0019).*
 - Campi facoltativi `icon` e `install` (APK con impronta SHA-256) per le app obbligatorie (ADR-0020). / *Optional `icon` and `install` for required apps.*
 - Messaggio `app-request` (`POST /api/protocol/v0/app-requests`): richiesta di un'app dallo studente (ADR-0021). / *`app-request` message for student app requests.*
+- Campi facoltativi `name`, `requested_at`, `decided_at`, `reason` e `family_support` nelle richieste della policy, per l'app dello studente (ADR-0023). / *Optional request outcome fields for the student app.*
