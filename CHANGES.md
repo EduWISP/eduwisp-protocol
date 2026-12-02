@@ -2,6 +2,7 @@
 
 ## Non rilasciato / Unreleased
 
+- `GET /news`: versione della policy, per far arrivare subito sblocchi e regole. / *Lightweight policy version check.*
 - Messaggio `student-assignment` e `assignment_requested` nella policy: il tablet si assegna da solo allo studente. / *Self-assignment of the device to the student.*
 - Impostazione `accounts_config_disabled`: vietato aggiungere o togliere account sul dispositivo. / *New setting: account changes disabled.*
 - Creazione del repository (fase di progettazione). / *Repository created (design phase).*

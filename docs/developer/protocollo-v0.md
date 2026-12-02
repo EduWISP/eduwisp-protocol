@@ -67,6 +67,11 @@ Tecnico della scuola         Server EduWISP                    Agente (DPC)
 - Corpo: [`student-assignment`](../../eduwisp_protocol/schemas/v0/student-assignment.schema.json): `internal_code` (matricola) oppure `name`, sempre con `birth_date`.
 - Risposta `200` con `student` e `class`, da mostrare una volta e non conservare. Errori: `404 student_not_found` (sempre uguale, senza dire quale dato è sbagliato), `409 assignment_closed`.
 
+### 6. Novità — `GET /api/protocol/v0/news`
+
+- Credenziale del dispositivo. Risposta `200` con `protocol_version` e `policy_version`.
+- Leggera e frequente (30 secondi, solo a schermo acceso): se la versione è cambiata, l'agente scarica la policy. Così uno sblocco del docente arriva subito.
+
 ## Impostazioni della v0
 
 | Impostazione | Tipo | Significato |
