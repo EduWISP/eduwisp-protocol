@@ -103,7 +103,11 @@ def test_impostazioni_vpn_e_dns():
             "protocol_version": "0",
             "policy_version": 1,
             "poll_interval_seconds": 900,
-            "settings": {"vpn_config_disabled": True, "private_dns_config_disabled": True},
+            "settings": {
+                "vpn_config_disabled": True,
+                "private_dns_config_disabled": True,
+                "accounts_config_disabled": True,
+            },
         },
     )
 

@@ -39,6 +39,9 @@
         },
         "private_dns_config_disabled": {
           "type": "boolean"
+        },
+        "accounts_config_disabled": {
+          "type": "boolean"
         }
       }
     },

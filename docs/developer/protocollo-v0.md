@@ -69,6 +69,7 @@ Tecnico della scuola         Server EduWISP                    Agente (DPC)
 | `screen_capture_disabled` | booleano | Acquisizione dello schermo disattivata |
 | `vpn_config_disabled` | booleano | Configurazione di VPN vietata: le app VPN non possono attivarsi |
 | `private_dns_config_disabled` | booleano | Modifica del DNS privato vietata |
+| `accounts_config_disabled` | booleano | Vietato aggiungere o togliere account sul dispositivo |
 
 ## App consentite
 
