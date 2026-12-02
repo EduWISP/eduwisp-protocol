@@ -61,6 +61,12 @@ Tecnico della scuola         Server EduWISP                    Agente (DPC)
 - Errori: `409 not_personal_device` se il tablet non è affidato a uno studente.
 - Nella policy, `apps.requests` riporta lo stato delle richieste dello studente (`pending`, `approved`, `rejected`), così il tablet mostra la decisione. Campi facoltativi per l'app dello studente ([ADR-0023](https://eduwisp.org/docs/decisioni/0023-app-studente/)): `name`, `requested_at`, `decided_at`, `reason` (motivazione del docente) e `family_support` (`true` se almeno un familiare ha dato parere favorevole; il testo dei pareri non arriva mai al tablet).
 
+### 5. Assegnazione allo studente — `POST /api/protocol/v0/assignment`
+
+- Solo se la policy contiene `assignment_requested`: dispositivo non assegnato, entro 24 ore dalla registrazione e con meno di 5 tentativi.
+- Corpo: [`student-assignment`](../../eduwisp_protocol/schemas/v0/student-assignment.schema.json): `internal_code` (matricola) oppure `name`, sempre con `birth_date`.
+- Risposta `200` con `student` e `class`, da mostrare una volta e non conservare. Errori: `404 student_not_found` (sempre uguale, senza dire quale dato è sbagliato), `409 assignment_closed`.
+
 ## Impostazioni della v0
 
 | Impostazione | Tipo | Significato |

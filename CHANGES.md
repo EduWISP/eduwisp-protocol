@@ -2,6 +2,7 @@
 
 ## Non rilasciato / Unreleased
 
+- Messaggio `student-assignment` e `assignment_requested` nella policy: il tablet si assegna da solo allo studente. / *Self-assignment of the device to the student.*
 - Impostazione `accounts_config_disabled`: vietato aggiungere o togliere account sul dispositivo. / *New setting: account changes disabled.*
 - Creazione del repository (fase di progettazione). / *Repository created (design phase).*
 - Licenza AGPL-3.0-or-later con termini aggiuntivi (sezione 7), publiccode.yml e controllo DCO. / *AGPL-3.0-or-later licence with additional terms, publiccode.yml and DCO check.*

@@ -45,6 +45,10 @@
         }
       }
     },
+    "assignment_requested": {
+      "const": true,
+      "description": "Presente solo se il dispositivo non è ancora assegnato e può chiedere i dati dello studente."
+    },
     "family_access": {
       "description": "Presente solo se il dispositivo è affidato a uno studente maggiorenne (ADR-0018): l'agente chiede allo studente se lasciare l'accesso ai familiari. granted: scelta registrata dal server, null se non ancora fatta.",
       "type": "object",

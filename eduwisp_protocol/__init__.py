@@ -21,6 +21,7 @@ MESSAGES = (
     "status-report",
     "error",
     "app-request",
+    "student-assignment",
 )
 
 

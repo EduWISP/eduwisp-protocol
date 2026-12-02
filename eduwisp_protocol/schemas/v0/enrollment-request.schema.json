@@ -51,10 +51,10 @@
     },
     "capabilities": {
       "type": "array",
-      "description": "Cosa l'agente sa applicare (RNF-015): setting:<nome> per le impostazioni, apps:allowlist per le app consentite (ADR-0019).",
+      "description": "Cosa l'agente sa applicare (RNF-015): setting:<nome> per le impostazioni, apps:allowlist per le app consentite (ADR-0019), assignment:student per chiedere i dati dello studente dopo la registrazione.",
       "items": {
         "type": "string",
-        "pattern": "^(setting:[a-z][a-z0-9_]{1,63}|apps:allowlist)$"
+        "pattern": "^(setting:[a-z][a-z0-9_]{1,63}|apps:allowlist|assignment:student)$"
       },
       "uniqueItems": true,
       "maxItems": 200
