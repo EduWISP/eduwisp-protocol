@@ -2,6 +2,8 @@
 
 ## Non rilasciato / Unreleased
 
+- Nuovo messaggio `report`: segnalazione di bullismo o su un docente dall'app Studente (ADR-0043).
+
 - `GET /news`: versione della policy, per far arrivare subito sblocchi e regole. / *Lightweight policy version check.*
 - Messaggio `student-assignment` e `assignment_requested` nella policy: il tablet si assegna da solo allo studente. / *Self-assignment of the device to the student.*
 - Impostazione `accounts_config_disabled`: vietato aggiungere o togliere account sul dispositivo. / *New setting: account changes disabled.*
