@@ -39,6 +39,13 @@
       "type": "integer",
       "minimum": 1,
       "description": "Docente segnalato, dall'elenco dei docenti della classe; solo per kind=docente."
+    },
+    "about": {
+      "enum": [
+        "me",
+        "compagni"
+      ],
+      "description": "Chi riguarda: lo studente stesso o uno o più compagni (segnalazione per conto di chi non ha il coraggio). Assente = me."
     }
   }
 }

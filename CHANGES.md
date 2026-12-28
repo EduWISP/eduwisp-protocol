@@ -2,6 +2,8 @@
 
 ## Non rilasciato / Unreleased
 
+- `report`: campo facoltativo `about` (`me` o `compagni`), chi riguarda la segnalazione. / *Optional `about` field in student reports.*
+
 - Messaggio `sos` (ADR-0045): letture dei beacon raccolte al momento dell'SOS.
 
 - Nuovo messaggio `report`: segnalazione di bullismo o su un docente dall'app Studente (ADR-0043).
