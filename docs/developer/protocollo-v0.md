@@ -76,6 +76,10 @@ Tecnico della scuola         Server EduWISP                    Agente (DPC)
 
 Solo dai tablet personali (ADR-0043). `GET` restituisce i docenti della classe dello studente (`id`, `name`), per scegliere chi segnalare. `POST` invia un messaggio `report`: tipo (`bullismo` o `docente`), testo, luogo, da quando e, per `docente`, l'`id` scelto. Risposta `201` con `{"protocol_version": "0", "id": "<uuid>"}`. Il tablet non riceve più nulla sulla segnalazione: lo studente ne parla poi con la scuola o con i genitori, che vedono lo stato.
 
+### 8. SOS — `POST /api/protocol/v0/sos`
+
+Dal tablet personale dello studente (ADR-0045): letture dei beacon raccolte in quel momento (`uuid`, `major`, `minor`, `rssi`). Risposta `201` con `id`, `zone` (nome della zona o `null`) e `undo_seconds`; `POST /api/protocol/v0/sos/<id>/cancel` lo annulla entro quel tempo. Da un tablet condiviso: `409 not_personal_device`.
+
 ## Impostazioni della v0
 
 | Impostazione | Tipo | Significato |
