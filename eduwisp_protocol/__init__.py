@@ -23,6 +23,7 @@ MESSAGES = (
     "app-request",
     "student-assignment",
     "report",
+    "sos",
 )
 
 

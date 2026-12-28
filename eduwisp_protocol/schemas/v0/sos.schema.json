@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eduwisp.org/protocol/v0/sos.schema.json",
+  "title": "SOS dello studente / Student SOS",
+  "description": "Inviato dall'agente quando lo studente tiene premuto il tasto SOS (ADR-0045). Contiene solo le letture dei beacon raccolte in quel momento: nessun GPS, nessun tracciamento.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "beacons"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "0"
+    },
+    "beacons": {
+      "type": "array",
+      "maxItems": 30,
+      "description": "Letture dei beacon (vuoto se non ce ne sono).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "uuid",
+          "rssi"
+        ],
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F-]{20,36}$"
+          },
+          "major": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "rssi": {
+            "type": "integer",
+            "minimum": -127,
+            "maximum": 0
+          }
+        }
+      }
+    }
+  }
+}
