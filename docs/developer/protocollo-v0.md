@@ -72,6 +72,10 @@ Tecnico della scuola         Server EduWISP                    Agente (DPC)
 - Credenziale del dispositivo. Risposta `200` con `protocol_version` e `policy_version`.
 - Leggera e frequente (30 secondi, solo a schermo acceso): se la versione è cambiata, l'agente scarica la policy. Così uno sblocco del docente arriva subito.
 
+### 7. Segnalazioni — `GET /api/protocol/v0/reports/teachers`, `POST /api/protocol/v0/reports`
+
+Solo dai tablet personali (ADR-0043). `GET` restituisce i docenti della classe dello studente (`id`, `name`), per scegliere chi segnalare. `POST` invia un messaggio `report`: tipo (`bullismo` o `docente`), testo, luogo, da quando e, per `docente`, l'`id` scelto. Risposta `201` con `{"protocol_version": "0", "id": "<uuid>"}`. Il tablet non riceve più nulla sulla segnalazione: lo studente ne parla poi con la scuola o con i genitori, che vedono lo stato.
+
 ## Impostazioni della v0
 
 | Impostazione | Tipo | Significato |
@@ -115,5 +119,7 @@ Esempi: [`policy-family-access.json`](../../examples/v0/policy-family-access.jso
 ---
 
 ### English summary
+
+- **Reports** (ADR-0043): `GET /api/protocol/v0/reports/teachers` lists the class teachers; `POST /api/protocol/v0/reports` sends a `report` message (bullying or a teacher). Personal tablets only.
 
 Version 0 (prototype) defines four calls under `/api/protocol/v0/` (the fourth, `POST /app-requests`, sends a student's request to use one suspended app, ADR-0021): `POST /enroll` (enrollment token from the provisioning QR code → `device_id` and `device_token`), `GET /policy` (platform-independent effective policy, `Authorization: Bearer <device_token>`), and `POST /status` (applied policy version, compliance, unsupported settings). Messages are JSON, validated by JSON Schema 2020-12 with no unknown fields allowed (data minimisation). Optional `apps` (policy) carries the app allowlist with optional unlock expiry (ADR-0019). Optional `family_access` (policy) and `family_access_choice` (status) let an adult student decide on their device, confirmed with the screen lock, whether family members keep access (ADR-0018). Optional request fields `name`, `requested_at`, `decided_at`, `reason` and `family_support` give the student app the outcome of each request, never the family's opinion texts (ADR-0023). The agent polls; no proprietary push services.

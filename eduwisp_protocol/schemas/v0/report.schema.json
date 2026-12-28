@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eduwisp.org/protocol/v0/report.schema.json",
+  "title": "Segnalazione dello studente / Student report",
+  "description": "Inviata dall'agente quando lo studente segnala bullismo o un docente dall'app Studente (ADR-0043). Nessun dato del tablet: solo ciò che lo studente scrive.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "kind"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "0"
+    },
+    "kind": {
+      "enum": [
+        "bullismo",
+        "docente"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "place": {
+      "enum": [
+        "",
+        "scuola",
+        "online",
+        "fuori"
+      ]
+    },
+    "since": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "teacher": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Docente segnalato, dall'elenco dei docenti della classe; solo per kind=docente."
+    }
+  }
+}
